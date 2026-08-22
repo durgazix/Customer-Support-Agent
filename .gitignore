@@ -33,5 +33,4 @@ Thumbs.db
 # Logs
 *.log
 
-backend/app/config.py
-.env.example
+.env
