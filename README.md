@@ -80,6 +80,36 @@ The Vite dev server proxies `/api` and `/ws` to `http://localhost:8000`. If the 
 docker compose up --build
 ```
 
+## Deployment
+
+The frontend and backend are deployed as separate services. Create a MongoDB Atlas database first, because Render does not provide MongoDB as a built-in service.
+
+### Backend on Render
+
+1. Push the repository to GitHub and create a new **Blueprint** in Render using the repository's `render.yaml`.
+2. Enter the following secret environment variables when Render prompts for them:
+   - `MONGODB_URI` – your MongoDB Atlas connection string
+   - `GROQ_API_KEY`
+   - `ELEVENLABS_API_KEY`
+   - `CORS_ORIGINS` – the final Vercel URL, for example `https://your-app.vercel.app`
+3. Deploy the service. Render uses `GET /health` as its health check.
+
+The Blueprint uses the backend Dockerfile and a persistent disk for ChromaDB and uploaded evidence. The service uses the paid `starter` plan because persistent disks are not available on Render's free web services.
+
+Copy the deployed Render URL, such as `https://customer-support-agent-api.onrender.com`, for the frontend setup.
+
+### Frontend on Vercel
+
+1. Import the same repository into Vercel.
+2. Set **Root Directory** to `frontend`.
+3. Vercel detects Vite automatically. Use `npm run build` as the build command and `dist` as the output directory.
+4. Add these environment variables before deploying:
+   - `VITE_API_URL=https://your-render-service.onrender.com/api`
+   - `VITE_WS_URL=wss://your-render-service.onrender.com/ws/logs`
+5. Deploy, then update Render's `CORS_ORIGINS` with the exact deployed Vercel origin and redeploy/restart the backend.
+
+The `frontend/vercel.json` rewrite keeps React Router routes working after a browser refresh. Because the API and WebSocket URLs are Vite build-time variables, redeploy Vercel after changing them.
+
 ## Demo Accounts
 
 | Role | Email | Password |
