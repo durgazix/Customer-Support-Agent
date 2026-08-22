@@ -2,15 +2,10 @@ services:
   - type: web
     name: customer-support-agent-api
     runtime: docker
-    plan: starter
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /health
     autoDeploy: true
-    disk:
-      name: customer-support-agent-data
-      mountPath: /app/storage
-      sizeGB: 1
     envVars:
       - key: MONGODB_URI
         sync: false
