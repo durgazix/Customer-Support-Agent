@@ -10,7 +10,7 @@ services:
       - key: MONGODB_URI
         sync: false
       - key: MONGODB_DB
-        value: refund_agent
+        value: customer_service
       - key: GROQ_API_KEY
         sync: false
       - key: ELEVENLABS_API_KEY
